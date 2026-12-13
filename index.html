@@ -511,6 +511,7 @@
             if (!currentChannel) epgEmptyMsg.textContent = 'Φόρτωση οδηγού προγράμματος (EPG)...';
 
             const epgSources = [
+                'https://epgshare01.online/epgshare01/epg_ripper_GR1.xml.gz',
                 'https://iptv-epg.org/files/epg-gr.xml',
                 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://iptv-epg.org/files/epg-gr.xml'),
                 'https://corsproxy.io/?' + encodeURIComponent('https://iptv-epg.org/files/epg-gr.xml')
@@ -534,7 +535,7 @@
                 try {
                     const res = await fetchWithTimeout(src);
                     if (!res.ok) continue;
-                    const xmlText = await res.text();
+                    let xmlText; if(src.endsWith('.gz')&&window.DecompressionStream){const ds=new DecompressionStream('gzip');xmlText=await new Response(res.body.pipeThrough(ds)).text();}else xmlText=await res.text();
                     if (!xmlText.includes('<programme')) continue;
 
                     if (!parseXMLTV(xmlText)) continue;
