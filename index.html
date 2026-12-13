@@ -510,7 +510,7 @@
             const epgEmptyMsg = document.getElementById('epgEmptyMsg');
             if (!currentChannel) epgEmptyMsg.textContent = 'Φόρτωση οδηγού προγράμματος (EPG)...';
 
-            try{const r=await fetch('epg.json');if(r.ok){const d=await r.json();epgDatabase={};for(const k in d)epgDatabase[normalizeStr(k)]=d[k].map(x=>({start:parseXmltvDate(x.start),stop:parseXmltvDate(x.stop),title:x.title,desc:x.desc}));epgLoaded=true;if(currentChannel)renderChannelEPG(currentChannel);renderChannels();return;}}catch(e){}
+            try{const r=await fetch('https://gr-epg.0ur910s.workers.dev/');if(r.ok){const d=await r.json();epgDatabase={};for(const k in d)epgDatabase[normalizeStr(k)]=d[k].map(x=>({start:parseXmltvDate(x.start),stop:parseXmltvDate(x.stop),title:x.title,desc:x.desc}));epgLoaded=true;if(currentChannel)renderChannelEPG(currentChannel);renderChannels();return;}}catch(e){}
             const epgSources = [
                 'https://epgshare01.online/epgshare01/epg_ripper_GR1.xml.gz',
                 'https://iptv-epg.org/files/epg-gr.xml',
