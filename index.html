@@ -1208,5 +1208,7 @@
         });
     </script>
 <script src="js/advanced.js" defer></script>
+<button id="installAppBtn" style="position:fixed;left:10px;bottom:64px;z-index:99;padding:9px 14px;border-radius:999px;border:0;background:#16a34a;color:#fff;font-weight:800;cursor:pointer">📱 Εγκατάσταση App</button>
+<script>let __dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();__dp=e});document.getElementById('installAppBtn').onclick=async()=>{if(__dp){__dp.prompt();await __dp.userChoice;__dp=null}else alert('Για εγκατάσταση: πάτα τις 3 τελείες (⋮) στον browser και διάλεξε «Εγκατάσταση εφαρμογής» ή «Προσθήκη στην αρχική οθόνη».')};if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 </body>
 </html>
