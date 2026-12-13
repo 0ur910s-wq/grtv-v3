@@ -1211,6 +1211,6 @@
     </script>
 <script src="js/advanced.js" defer></script>
 
-<script>let __dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();__dp=e});document.getElementById('installAppBtn').onclick=async()=>{if(__dp){__dp.prompt();await __dp.userChoice;__dp=null}else alert('Για εγκατάσταση: πάτα τις 3 τελείες (⋮) στον browser και διάλεξε «Εγκατάσταση εφαρμογής» ή «Προσθήκη στην αρχική οθόνη».')};if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 <script>const pc=document.getElementById('playerContainer');document.querySelector('main').prepend(pc);pc.style.cssText='position:sticky;top:0;z-index:60;background:#000;border-radius:16px;overflow:hidden;margin-bottom:12px';</script></body>
 </html>
